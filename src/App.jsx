@@ -25,10 +25,12 @@ function App() {
 
   useEffect(() => {
     fetchCompanies();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     filterAndSortCompanies();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [companies, filters, sortField, sortOrder]);
 
   useEffect(() => {
@@ -59,10 +61,9 @@ function App() {
 
       setIndustries(uniqueIndustries);
       setLocations(uniqueLocations);
-    } catch (j) {
-      setError(j instanceof Error ? j.message : String(j));
-      console.error("Error fetching companies:", j.message, j.details, j.hint, j.code);
-      alert(`Error fetching companies: ${j.message || "Unknown error"}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+      console.error('Error fetching companies:', err);
     } finally {
       setLoading(false);
     }
@@ -176,7 +177,7 @@ function App() {
               <Building2 className="w-7 h-7 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Company Directory</h1>
+              <h1 className="text-3xl font-bold text-gray-900" >Company Directory</h1>
               <p className="text-gray-600 mt-1">Discover and explore innovative companies</p>
             </div>
           </div>
@@ -224,4 +225,4 @@ function App() {
   );
 }
 
-export default App; // ✅ IMPORTANT: this fixes the error
+export default App;
